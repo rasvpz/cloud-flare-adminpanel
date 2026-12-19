@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import AdminPages from "@/components/admin-pages";
 import {
   navigationGroups,
   pageDescriptions,
@@ -243,30 +244,11 @@ function Overview({ search, onNavigate }) {
   );
 }
 
-function Placeholder({ section }) {
-  const page = navigationGroups.flatMap((group) => group.items).find((item) => item.id === section);
-
-  return (
-    <section className="placeholder" aria-live="polite">
-      <div>
-        <span className="placeholder-icon" aria-hidden="true">
-          <i className={`bi ${page?.icon || "bi-grid-1x2-fill"}`} />
-        </span>
-        <h2>{page?.label || "Admin workspace"}</h2>
-        <p>{pageDescriptions[section] || "Manage your loyalty program from one place."}</p>
-        <span className="demo-badge">
-          <i className="bi bi-info-circle" aria-hidden="true" />
-          Screen coming in a later milestone
-        </span>
-      </div>
-    </section>
-  );
-}
-
 export default function AdminDashboard() {
   const [activeSection, setActiveSection] = useState("overview");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [search, setSearch] = useState("");
+  const [notice, setNotice] = useState("");
 
   const activePage = navigationGroups
     .flatMap((group) => group.items)
@@ -342,11 +324,10 @@ export default function AdminDashboard() {
             )}
           </div>
 
-          {activeSection === "overview" ? (
-            <Overview search={search} onNavigate={navigate} />
-          ) : (
-            <Placeholder section={activeSection} />
-          )}
+          {notice && <div className="dashboard-notice" role="status"><i className="bi bi-info-circle" aria-hidden="true" />{notice}</div>}
+          {activeSection === "overview"
+            ? <Overview search={search} onNavigate={navigate} />
+            : <AdminPages section={activeSection} search={search} onNotice={setNotice} />}
         </main>
       </div>
     </div>
