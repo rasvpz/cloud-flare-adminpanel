@@ -32,6 +32,14 @@ QR batch generation reserves sample serial ranges only. Secure QR tokens, PDF sh
 
 `NEXT_PUBLIC_API_BASE_URL` is the future backend API base URL, configured in `.env.local` from `.env.example`. The shared request helper is `src/lib/api.js`; screens will use it when the backend is available.
 
+## CI/CD and GitHub Pages
+
+The GitHub Actions workflow in `.github/workflows/ci-cd.yml` runs ESLint and a static Next.js production build for pull requests and pushes to `main`. Successful pushes to `main` are deployed to GitHub Pages. Pull requests are validated but never deployed.
+
+The workflow uses Node.js 22 and `npm ci`. Static export and the `/cloud-flare-adminpanel` base path are enabled only in the Actions build; the local development server continues to use the normal Next.js configuration.
+
+After pushing the repository to `https://github.com/rasvpz/cloud-flare-adminpanel`, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The first deployment is available at <https://rasvpz.github.io/cloud-flare-adminpanel/>.
+
 ## Scripts
 
 - `npm run dev` — start the development server
